@@ -1,6 +1,6 @@
 # Shirly Jia
 
-[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Portfolio PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261217b)
+[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Contact](https://shirlyjia.github.io/#contact) · [Portfolio PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261217c)
 
 I work on tabular foundation models at LimiX. These cases describe the decisions behind an SDK release, the experiments I use to challenge a result and the tools I build for researchers.
 

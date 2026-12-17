@@ -471,3 +471,36 @@ html[lang=zh-CN] .memo h3,html[lang=zh-CN] .lens h2{line-height:1.28;letter-spac
 .breakdown .matrix td:not(:first-child){white-space:normal}
 .strip .mono{white-space:nowrap}
 @media(max-width:820px){.strip .mono{white-space:normal}}
+
+/* Contact */
+.contact{padding-block:clamp(44px,5.5vw,86px)}
+.contact h2:lang(en):after{content:".";color:var(--hot)}
+.contact .text-link{margin-top:22px}
+.contact .i-linkedin-logo-fill{width:22px;height:22px}
+.contact-details>div{display:grid;grid-template-columns:30% minmax(0,1fr);gap:4%;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.contact-details>div:first-child{padding-top:0}
+.contact-details>div:last-child{border-bottom:0;padding-bottom:0}
+.contact-details dt{font-size:14px;color:var(--quiet)}
+.contact-details dd{display:flex;align-items:center;gap:9px}
+.contact-details a,.copy-wechat{display:inline-flex;align-items:center;gap:9px;min-height:42px;font-size:clamp(17px,1.55vw,22px);font-weight:540;letter-spacing:-.028em}
+.contact-details .ico{color:var(--rust);width:.91em;height:.91em}
+:is(.contact-details a,.copy-wechat):hover{color:var(--rust)}
+.copy-result{font-size:13px;color:var(--rust)}
+.copy-wechat .i-check,.copy-wechat.done .i-copy{display:none}
+.copy-wechat.done .i-check{display:inline-block}
+@media(min-width:761px) and (max-width:860px){
+ .header-row{grid-template-columns:auto auto auto;justify-content:space-between}
+ .contact-details>div{grid-template-columns:26% minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .contact{gap:20px}
+ .contact .text-link{margin-top:14px}
+ .contact-details>div{grid-template-columns:25% minmax(0,1fr);padding-block:7px}
+ .contact-details dt{font-size:13px}
+ .contact-details a,.copy-wechat{gap:5px;font-size:clamp(15px,4.4vw,18px)}
+ :lang(zh-CN) .contact-details dt{word-break:keep-all}
+}
+@media(max-width:380px){
+ .contact-details>div{grid-template-columns:minmax(0,1fr);gap:0;padding-block:10px 5px}
+ .contact-details a,.copy-wechat{font-size:17px}
+}

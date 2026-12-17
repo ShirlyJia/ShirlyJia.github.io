@@ -22,12 +22,20 @@
 
   // Use the shared URL to choose Chinese. An unqualified visit always starts in English.
   function showLanguage(chinese) {
+    const atContact = !essay && $('#nav a[href="#contact"]').hasAttribute('aria-current');
     zh = chinese;
     document.documentElement.lang = zh ? 'zh-CN' : 'en';
     for (const [el, en] of translatedText) el.textContent = tr(en, el.dataset.zh);
     for (const [el, en] of accessibleNames) el.setAttribute('aria-label', tr(en, el.dataset.zhLabel));
     selected('lang', zh ? 'zh' : 'en');
     if (!essay) renderCutoff();
+    if (atContact) requestAnimationFrame(() => {
+      $('#contact').scrollIntoView({behavior:'instant'});
+      showPosition();
+    });
+    if ($('.copy-wechat.done')) $('.copy-result').textContent = tr('Copied','已复制');
+    const phone = $('.contact-phone');
+    if (phone) phone.href = tr(phone.dataset.enTel,phone.dataset.zhTel);
     for (const link of innerLinks) {
       const [page, hash] = link.getAttribute('href').split('#');
       link.setAttribute('href', page.split('?')[0] + (zh ? '?lang=zh' : '') + (hash ? '#' + hash : ''));
@@ -72,6 +80,7 @@
       selectNote(id);
       (media.matches ? $('.notes') : $('#lens')).scrollIntoView({behavior:'instant'});
     }
+    showPosition();
     updateTitle();
   }
   window.addEventListener('hashchange',syncRoute);
@@ -80,7 +89,8 @@
   const progress = $('.progress');
   function showPosition() {
     const end = document.documentElement.scrollHeight - innerHeight;
-    const active = scrollY > end - 4 ? sections.length - 1 :
+    const pinnedProfile = !essay && location.hash === '#profile' && $('#profile').getBoundingClientRect().top >= 0;
+    const active = scrollY > end - 4 ? sections.length - (pinnedProfile ? 2 : 1) :
       sections.findLastIndex(item => item.getBoundingClientRect().top <= innerHeight * 0.32);
     links.forEach((link,index)=>{
       if (index === active) link.setAttribute('aria-current','location');
@@ -100,6 +110,26 @@
         setTimeout(()=>$('.message').textContent = '',2000);
       } catch {
         window.prompt(tr('Copy this link','复制链接'),url);
+      }
+    });
+  }
+
+  const wechat = $('.copy-wechat');
+  if (wechat) {
+    let clearCopy;
+    wechat.addEventListener('click', async () => {
+      const id = $('#wechat-id').textContent;
+      try {
+        await navigator.clipboard.writeText(id);
+        wechat.classList.add('done');
+        $('.copy-result').textContent = tr('Copied','已复制');
+        clearTimeout(clearCopy);
+        clearCopy = setTimeout(() => {
+          wechat.classList.remove('done');
+          $('.copy-result').textContent = '';
+        }, 1800);
+      } catch {
+        window.prompt(tr('Copy this WeChat ID','复制微信号'),id);
       }
     });
   }
@@ -127,11 +157,7 @@
   }
   all('[data-cut]').forEach(el => el.addEventListener('click', () => {
     cutoff = Number(el.dataset.cut);
-    if (!essay) renderCutoff();
-    for (const link of innerLinks) {
-      const [page, hash] = link.getAttribute('href').split('#');
-      link.setAttribute('href', page.split('?')[0] + (zh ? '?lang=zh' : '') + (hash ? '#' + hash : ''));
-    }
+    renderCutoff();
   }));
 
   function selectNote(slug) {
