@@ -1,20 +1,23 @@
 # Shirly Jia
 
-[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [One-page PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261217)
+[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Portfolio PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261217b)
 
-I work on tabular foundation models at LimiX. These case studies cover the decisions behind a model release, the experiments that change those decisions and the tools I build for research teams.
+I work on tabular foundation models at LimiX. These cases describe the decisions behind an SDK release, the experiments I use to challenge a result and the tools I build for researchers.
 
-- [LimiX SDK & API](https://shirlyjia.github.io/#limix) covers the first release and how I specified different acceptance tests for cache reuse, compression and merging.
-- [What changed 36 answers?](https://shirlyjia.github.io/#evaluation) traces a JevBench development result to the ranking step.
-- [Research workbench](https://shirlyjia.github.io/#workbench) uses an illustrative case to show how a research question moves to engineering, pauses or closes.
-- [Tabular AI paper library](https://shirlyjia.github.io/paper-library/) is the live research index.
+- [Who gets to change a cell?](https://shirlyjia.github.io/limix.html) follows a missing-value decision from design review to release criteria.
+- [What changed 36 answers?](https://shirlyjia.github.io/evaluation.html) isolates the contribution of a ranking step in a public JevBench development replay.
+- [When is research ready for engineering?](https://shirlyjia.github.io/workbench.html) covers project handoffs and a specification for archiving comparable datasets.
+- [Weekday research brief](https://shirlyjia.github.io/#library) compares two review budgets using [Table 4 of FinJev](https://arxiv.org/html/2612.07148v1#S4.T4). The [paper library](https://shirlyjia.github.io/paper-library/) stays up to date separately.
 
-## Product decisions
+## Recount the results
 
-[Choosing a threshold](https://shirlyjia.github.io/#threshold) · [Ensemble cost](https://shirlyjia.github.io/#ensemble) · [Preserving order](https://shirlyjia.github.io/#order) · [Regressions by class](https://shirlyjia.github.io/#regression) · [Column semantics](https://shirlyjia.github.io/#semantics)
+The two CSV files contain anonymized outcomes with reassigned row numbers. They support checking the counts, without original examples, prompts or service identifiers.
+
+| File | Calculation |
+| --- | --- |
+| [replay.csv](assets/replay.csv) | Sum baseline_correct and final_correct to obtain 189 and 225. For the 93 rows where reranked equals 1, sum downstream_changed_top1 to check whether the last step changed a choice. Blanks indicate the step was not run. |
+| [dialogues.csv](assets/dialogues.csv) | Compare each prediction column with gold on the same row. Count 11 wrong-to-right changes and 9 right-to-wrong changes. Group by gold to see the loss in the neutral class. |
 
 ## Site
 
-GitHub Pages serves static files from the root of this repository. Open `index.html` or serve the directory locally. The interactive examples run in the browser with no login or backend.
-
-The site uses Geist, IBM Plex Mono and Phosphor icons. License files are included in `assets/`.
+GitHub Pages serves the repository root. Open `index.html` or start a local static server. The interactive examples run in the browser, without authentication or remote model calls. The site uses Geist, IBM Plex Mono and Phosphor icons. License files are in `assets/`.
