@@ -183,19 +183,43 @@
     }));
   });
 
-  if (!essay) {
-  const cover = $('.art');
-  const moveArt = (x, y) => {
-    cover.style.setProperty('--dx', x.toFixed(1) + 'px');
-    cover.style.setProperty('--dy', y.toFixed(1) + 'px');
-  };
-  cover.addEventListener('pointermove', e => {
-    if (preferStill.matches || e.pointerType !== 'mouse') return;
-    const r = cover.getBoundingClientRect();
-    moveArt(((e.clientX - r.left)/r.width - .5)*16, ((e.clientY - r.top)/r.height - .5)*12);
-  });
-  cover.addEventListener('pointerleave', () => moveArt(0,0));
+  const mast = $('.mast');
+  const sentinel = document.createElement('span');
+  sentinel.className='sentinel';
+  document.body.prepend(sentinel);
+  new IntersectionObserver(([entry])=>mast.classList.toggle('scrolled',!entry.isIntersecting)).observe(sentinel);
+  if (!preferStill.matches && 'IntersectionObserver' in window) {
+    const observer=new IntersectionObserver(entries=>{
+      for (const entry of entries) if (entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    },{rootMargin:'0px 0px 4% 0px'});
+    for (const el of all('.artifact,.passage .pitch,.personal-copy,.still-life,.caselead,.note-menu')){
+      el.classList.add('reveal');
+      observer.observe(el);
+    }
   }
+  const dots=$('.matrix-field');
+  if(dots) dots.addEventListener('pointerover',e=>{
+    if(e.target.tagName==='I') {
+      const prev=$('.chosen',dots);
+      if(prev)prev.classList.remove('chosen');
+      e.target.parentNode.classList.add('chosen');
+    }
+  });
+  if(!essay && 'IntersectionObserver' in window){
+    const form = $('.register .matrix-field');
+    all('i',form).forEach((spot,i)=>{
+      spot.style.setProperty('--cross', Math.round(Math.sin(i*6.97)*18)+'px');
+      spot.style.setProperty('--wait', (.25*Math.abs(Math.cos(i*2.74))).toFixed(2)+'s');
+    });
+    const formed=new IntersectionObserver(([e])=>{
+      if(e.isIntersecting){form.classList.add('settled');formed.disconnect()}
+    });
+    formed.observe(form);
+  }
+
   showLanguage(languageFromURL());
   syncRoute();
 })();

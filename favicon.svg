@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <text x="32" y="39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">SJ</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="44" viewBox="0 0 62 50" fill="none" aria-hidden="true"><rect width="62" height="50" rx="9" fill="#faf9f5"/><path d="M30 10C45 0 31 2 15 13S25 21 23 27C19 37 1 44 4 36C8 27 34 26 43 22M31 20C48 13 51 8 53 6C47 11 46 21 41 31C33 48 17 50 24 41C30 33 44 30 54 28" stroke="#162631" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="21" r="2.6" fill="#b52e15"/></svg>
