@@ -811,3 +811,30 @@ summary::-webkit-details-marker{display:none}
 @media(min-width:761px) and (max-width:1100px){
  .slope{mask-image:linear-gradient(to right,transparent 12%,rgba(0,0,0,.04) 23%,black 41%)}
 }
+
+/* The small multiples in the release matrix share the opening illustration's dot pattern. */
+.weave{position:absolute;right:0;bottom:55%;width:min(66vw,109svh,1200px);aspect-ratio:1000/950;transform:translateY(50%);z-index:-1;pointer-events:none;mask-image:linear-gradient(to right,transparent 20%,rgb(0 0 0/.18) 27%,#000 41%)}
+.weave canvas{position:absolute;inset:0;width:100%;height:100%}
+.opening .hello{max-width:min(26em,39vw);text-wrap:pretty}
+:lang(zh-CN) .opening .hello{max-width:min(25em,39vw)}
+.leisure{grid-column:1/-1;position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(385px,39vw,620px);margin-top:5%}
+.leisure .slope{width:67%;bottom:50%;right:0;transform:translateY(50%);mask-image:linear-gradient(to right,transparent 5%,black 36%,black 91%,transparent)}
+.leisure .slope>canvas,.leisure .slope>img{mask-image:linear-gradient(transparent 4%,black 26%,black 82%,transparent)}
+.leisure .personal-copy{max-width:42%}
+.leisure h3{margin-top:0}
+.leisure .player{position:absolute;bottom:0;right:3%}
+.interlude{row-gap:0;overflow:clip;padding-bottom:7vw}
+#platform{padding-top:calc(var(--header) + 26px)}
+#replay,#research{scroll-margin-top:0}#interests{scroll-margin-top:calc(var(--header) + 36px)}
+@media(max-width:1100px) and (min-width:761px){.weave{width:70vw;mask-image:linear-gradient(to right,transparent 20%,black 43%)}}
+@media(max-width:760px){
+ .weave{width:min(115vw,640px);right:0;transform:none;bottom:46px;mask-image:linear-gradient(transparent 4%,black 24%,black 88%,transparent 99%)}
+ .opening .hello,:lang(zh-CN) .opening .hello{max-width:28em}
+ .opening{min-height:clamp(725px,100svh,1070px);padding-bottom:clamp(336px,98vw,558px);padding-top:clamp(90px,11svh,133px)}
+ .interlude{padding-bottom:45px}
+ .leisure{display:block;min-height:0;padding-bottom:min(87vw,550px);margin-top:14vw}
+ .leisure .personal-copy{max-width:none}
+ .leisure .slope{width:min(100%,580px);transform:none;bottom:20px;right:0;mask-image:linear-gradient(to right,transparent,black 16%,black 90%,transparent 100%)}
+ .leisure .player{right:2px;bottom:0}
+}
+@media(prefers-color-scheme:dark){.weave{background:#12232d}.weave canvas{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}}

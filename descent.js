@@ -1,3 +1,68 @@
+// Three sheets, drawn as a succession of rows. Shared coordinates with the scroll transition.
+function paintPages(canvas, progress) {
+ const context=canvas.getContext('2d');
+ const {sin,cos,PI,min,max}=Math;
+ const mix=x=>x<0?0:x>1?1:x*x*(3-2*x);
+ const grain=k=>{const x=sin(k*246.7+833)*50544.01; return x-Math.floor(x)};
+ const tau=PI*2, t=progress, t0=1-t;
+ const ink='#152731',rubric='#ce3516',paper='#faf9f5';
+ context.setTransform(canvas.width/1000,0,0,canvas.height/950,0,0);
+ context.clearRect(0,0,1000,950);
+ const point=(u,v,k)=>{
+  let phase=t0*3.8+u*tau*.88+k*.46-v*1.36;
+  const x=196+697*u+285*v+18*cos(phase+v*3)+16*k;
+  const y=449-227*u+184*v+117*k
+           +sin(phase+1.85)*90+cos(phase*1.6+v*1.3)*36+44*sin(4.3*v-3*u+k*.64)
+           +t0*(k-1)*40;
+  return [x,y];
+ };
+ const disk=(x,y,r)=>{context.moveTo(x+r,y);context.arc(x,y,r,0,tau)};
+ for(let k=2;k>=0;k--){
+  const R=40,C=89;
+  // Opaque paper separates each plane at the folds.
+  context.beginPath();
+  for(let j=0;j<=C;j++)context.lineTo(...point(j/C,0,k));
+  for(let j=0;j<=R;j++)context.lineTo(...point(1,j/R,k));
+  for(let j=C;j>=0;j--)context.lineTo(...point(j/C,1,k));
+  for(let j=R;j>=0;j--)context.lineTo(...point(0,j/R,k));
+  context.closePath();
+  context.fillStyle=paper;context.globalAlpha=.85;context.fill();
+  context.globalAlpha=.24;context.lineWidth=.72;context.strokeStyle=ink;context.stroke();
+  for(let i=0;i<=R;i++){
+   const v=i/R;
+   context.fillStyle=ink;
+   context.beginPath();
+   for(let j=0;j<=C;j++){
+    const u=j/C,seed=k*12561+i*127+j,[x,y]=point(u,v,k);
+    const drift=1-mix((t-.04-u*.21-k*.04)/.34);
+    const grainX=grain(seed),grainY=grain(seed+980);
+    const r=1.25+.87*(.5+.5*sin(4.8*u-3*v+t0*3+k))+.5*v;
+    const a=drift*(.2+1.8*u+v)*26;
+    disk(x+(grainX-.5)*a,y+(grainY-.5)*a,max(.32,r*(.4+grainY*.9)));
+   }
+   context.globalAlpha=.86-k*.12;
+   context.fill();
+  }
+  // Fine alignment marks follow the folds. One row is traced in vermilion.
+  for(let i=0;i<=R;i+=5){
+   context.beginPath();
+   for(let j=0;j<=C;j++)context.lineTo(...point(j/C,i/R,k));
+   context.strokeStyle=ink;context.globalAlpha=.19;context.lineWidth=.67;context.stroke();
+  }
+  if(!k){
+   const v=.6, u0=.06+.458*mix(min(1,t/.96));
+   let [x,y]=point(u0,v,k);
+   context.globalAlpha=.94;context.strokeStyle=rubric;context.lineWidth=1.9;context.beginPath();
+   for(let j=0;j<=160;j++)context.lineTo(...point(j*u0/160,v,k));
+   context.stroke();context.globalAlpha=1;
+   context.fillStyle=paper;context.beginPath();disk(x,y,17);context.fill();
+   context.strokeStyle=rubric;context.lineWidth=1;context.stroke();
+   context.fillStyle=rubric;context.beginPath();disk(x,y,9);context.fill();
+  }
+ }
+ context.globalAlpha=1;
+}
+
 // The slopes and trails share a 1000 by 950 coordinate space.
 function paintRun(canvas, progress, spray = 1) {
  const ctx = canvas.getContext('2d');
@@ -87,10 +152,11 @@ function paintRun(canvas, progress, spray = 1) {
 }
 
 (() => {
- const canvas=document.querySelector('.skier'), hero=document.querySelector('.prologue');
- const control=hero.querySelector('.player'), label=control.querySelector('span');
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
- let progress=reduce.matches?1:.15, frame=0, last=0, playing=!reduce.matches, visible=true;
+ function animate(hero,canvas,paint,start,duration){
+
+ const control=hero.querySelector('.player'), label=control.querySelector('span');
+ let progress=reduce.matches?1:start, frame=0, last=0, playing=!reduce.matches, visible=false;
  const mode=()=>progress>=1?'end':playing?'running':'paused';
  function update(){
    const lang=document.documentElement.lang==='zh-CN'?1:0;
@@ -101,10 +167,10 @@ function paintRun(canvas, progress, spray = 1) {
  function draw(time){
    frame=0;
    if(!playing||!visible||document.hidden)return;
-   if(last)progress=Math.min(1,progress+Math.min(55,time-last)/5200);
+   if(last)progress=Math.min(1,progress+Math.min(55,time-last)/duration);
    last=time;
-   const t=.15+.85*(1-(1-(progress-.15)/.85)**1.38);
-   paintRun(canvas,t);
+   const t=start+(1-start)*(1-(1-(progress-start)/(1-start))**1.38);
+   paint(canvas,t);
    if(progress===1){playing=false;update();return}
    frame=requestAnimationFrame(draw);
  }
@@ -115,7 +181,7 @@ function paintRun(canvas, progress, spray = 1) {
  }
  control.hidden=false;
  control.addEventListener('click',()=>{
-   if(progress>=1)progress=.15;
+   if(progress>=1)progress=start;
    playing=!playing;
    schedule();
  });
@@ -123,8 +189,16 @@ function paintRun(canvas, progress, spray = 1) {
  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  document.addEventListener('visibilitychange',schedule);
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(hero);
- paintRun(canvas,progress);schedule();
+ paint(canvas,progress);schedule();
 
+ reduce.addEventListener('change',()=>{
+   if(reduce.matches){progress=1;playing=false;paint(canvas,1);schedule()}
+ });
+ }
+ const canvas=document.querySelector('.leaves'),hero=document.querySelector('.prologue');
+ const control=hero.querySelector('.player');
+ animate(hero,canvas,paintPages,0,6100);
+ animate(document.querySelector('.leisure'),document.querySelector('.skier'),paintRun,.15,5200);
  const field=document.querySelector('.register .matrix-field');
  const cells=Array.from(field.querySelectorAll('i'));
  const stream=document.createElement('canvas');
@@ -184,9 +258,6 @@ function paintRun(canvas, progress, spray = 1) {
  new ResizeObserver(measure).observe(field);
  new ResizeObserver(measure).observe(hero);
  document.fonts.ready.then(measure);
- reduce.addEventListener('change',()=>{
-   if(reduce.matches){progress=1;playing=false;paintRun(canvas,1);schedule()}
-   measure();
- });
+ reduce.addEventListener('change',measure);
  measure();
 })();
