@@ -195,69 +195,8 @@ function paintRun(canvas, progress, spray = 1) {
    if(reduce.matches){progress=1;playing=false;paint(canvas,1);schedule()}
  });
  }
- const canvas=document.querySelector('.leaves'),hero=document.querySelector('.prologue');
- const control=hero.querySelector('.player');
- animate(hero,canvas,paintPages,0,6100);
- animate(document.querySelector('.leisure'),document.querySelector('.skier'),paintRun,.15,5200);
- const field=document.querySelector('.register .matrix-field');
- const cells=Array.from(field.querySelectorAll('i'));
- const stream=document.createElement('canvas');
- stream.className='drift';
- stream.setAttribute('aria-hidden','true');
- document.body.append(stream);
- const ctx=stream.getContext('2d');
- const clamp=x=>Math.max(0,Math.min(1,x));
- let width=0,height=0,coords,grid,buffer,replay,bufferPosition;
- const rand=n=>{const v=Math.sin(n*482.1+17)*43818.617;return v-Math.floor(v)};
- function measure(){
-   width=innerWidth;height=innerHeight;
-   let d=Math.min(devicePixelRatio,1.65);
-   stream.width=width*d;stream.height=height*d;
-   ctx.setTransform(d,0,0,d,0,0);
-   const player=control.getBoundingClientRect();
-   replay={x:player.left,y:player.top+scrollY+player.height/2};
-   const sky=canvas.getBoundingClientRect();grid=field.getBoundingClientRect();
-   bufferPosition=scrollY;
-   buffer=grid.top+scrollY+grid.height*.5-height*.52;
-   coords=cells.map((cell,i)=>{
-     const r=cell.getBoundingClientRect();
-     const u=rand(i+14),v=rand(i+119),q=rand(i+803);
-     const sx=sky.x+(.35+u*.65)*sky.width;
-     const sy=sky.y+scrollY+sky.height*(.80-.28*u+.065*Math.sin(u*5)+(v-.48)*.19);
-     return {sx,sy,dx:r.left+r.width/2,dy:r.top+r.height/2+scrollY,r:r.width/2,u,v,q};
-   });
-   flow();
- }
- function flow(){
-   const y=scrollY,p=clamp((y-10)/(buffer-10));
-   const active=!reduce.matches&&width>760&&p>0&&p<1;
-   stream.hidden=!active;
-   const alpha=reduce.matches||width<=760?1:clamp((p-.91)/.09);
-   const val=String(alpha);
-   if(field.style.opacity!==val)field.style.opacity=val;
-   if(!active)return;
-   ctx.clearRect(0,0,width,height);
-   const opacity=clamp(10*p)*(1-alpha);
-   ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--ink');
-   for(const {sx,sy,dx,dy,r,u,v,q} of coords){
-     let f=clamp((p-.18*q)/.69);
-     const smooth=f*f*(3-2*f),curl=Math.sin(f*Math.PI);
-     const x=sx+(dx-sx)*smooth+curl*width*((q-.45)*.09+.053*Math.sin(v*6+f*3));
-     const yy=sy+(dy-sy)*smooth+curl*height*(u-.42)*.26-y;
-     const clear = x < replay.x-25 ? 1 : clamp((Math.abs(yy+y-replay.y)-22)/33);
-     const labelClearance = clamp((grid.bottom+bufferPosition+30-y-yy)/15);
-     ctx.globalAlpha=opacity*(.33+.67*smooth)*clear*labelClearance;
-     ctx.beginPath();ctx.arc(x,yy,.65+smooth*(r-.65),0,2*Math.PI);ctx.fill()
-   }
-   ctx.globalAlpha=1;
- }
- function changed(){if(!frameScroll)frameScroll=requestAnimationFrame(()=>{frameScroll=0;flow()})}
- let frameScroll=0;
- addEventListener('scroll',changed,{passive:true});
- addEventListener('resize',measure,{passive:true});
- new ResizeObserver(measure).observe(field);
- new ResizeObserver(measure).observe(hero);
- document.fonts.ready.then(measure);
- reduce.addEventListener('change',measure);
- measure();
+ const hero=document.querySelector('.prologue');
+ if(hero)animate(hero,document.querySelector('.leaves'),paintPages,0,6100);
+ const leisure=document.querySelector('.leisure');
+ if(leisure)animate(leisure,leisure.querySelector('.skier'),paintRun,.15,5200);
 })();

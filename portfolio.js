@@ -1,119 +1,88 @@
 (() => {
   'use strict';
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const translatedText = all('[data-zh]').map(node => [node, node.textContent]);
-  const accessibleNames = all('[data-zh-label]').map(node => [node, node.getAttribute('aria-label')]);
-  const nav = $('#nav');
-  const media = matchMedia('(max-width: 760px)');
-  const preferStill = matchMedia('(prefers-reduced-motion: reduce)');
-  const selected = (key, value) => all('[data-' + key + ']').forEach(el =>
-    el.setAttribute('aria-pressed', String(el.dataset[key] === value)));
-  let zh = false;
-  const tr = (en, cn) => zh ? cn : en;
-  const languageFromURL = () => new URLSearchParams(location.search).get('lang') === 'zh';
-  const essay = document.body.classList.contains('essay');
-  const innerLinks = all('a[href*=".html"]').filter(link => !link.getAttribute('href').startsWith('http'));
-  const pages = {limix:'limix.html', evaluation:'evaluation.html', workbench:'workbench.html'};
-  const initialTitle = document.title;
-  const notes = all('[data-note]');
-  const noteLinks = all('.note-menu a');
-  let cutoff = 0.63;
-
-  // Use the shared URL to choose Chinese. An unqualified visit always starts in English.
-  function showLanguage(chinese) {
-    const atContact = !essay && $('#nav a[href="#contact"]').hasAttribute('aria-current');
-    zh = chinese;
-    document.documentElement.lang = zh ? 'zh-CN' : 'en';
-    for (const [el, en] of translatedText) el.textContent = tr(en, el.dataset.zh);
-    for (const [el, en] of accessibleNames) el.setAttribute('aria-label', tr(en, el.dataset.zhLabel));
-    selected('lang', zh ? 'zh' : 'en');
-    if (!essay) renderCutoff();
-    if (atContact) requestAnimationFrame(() => {
-      $('#contact').scrollIntoView({behavior:'instant'});
-      showPosition();
-    });
-    if ($('.copy-wechat.done')) $('.copy-result').textContent = tr('Copied','已复制');
-    const phone = $('.contact-phone');
-    if (phone) phone.href = tr(phone.dataset.enTel,phone.dataset.zhTel);
-    for (const link of innerLinks) {
-      const [page, hash] = link.getAttribute('href').split('#');
-      link.setAttribute('href', page.split('?')[0] + (zh ? '?lang=zh' : '') + (hash ? '#' + hash : ''));
-    }
-    updateTitle();
+  const $=(s,node=document)=>node.querySelector(s),all=(s,node=document)=>[...node.querySelectorAll(s)];
+  const section=document.body.dataset.section, heading=document.title;
+  const language=()=>new URLSearchParams(location.search).get('lang')==='zh';
+  let zh=language(), cutoff=.63;
+  const tr=(e,c)=>zh?c:e;
+  const selected=(key,value)=>all('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[key]===value)));
+  const strings=all('[data-zh]').map(el=>[el,el.textContent]);
+  const labels=all('[data-zh-label]').map(el=>[el,el.getAttribute('aria-label')]);
+  const internal=all('a[href]').map(a=>[a,a.getAttribute('href')]).filter(([,href])=>/^[a-z]+\.html/.test(href));
+  const nav=$('#nav'),menu=$('.menu');
+  function toggle(open){
+    nav.classList.toggle('expanded',open);
+    menu.setAttribute('aria-expanded',String(open));
   }
-  all('[data-lang]').forEach(btn => btn.addEventListener('click', () => {
-    const url = new URL(location.href);
-    if (btn.dataset.lang === 'zh') url.searchParams.set('lang', 'zh');
-    else url.searchParams.delete('lang');
-    history.replaceState(history.state, '', url);
-    showLanguage(languageFromURL());
-  }));
-
-  function toggleNav(open) {
-    nav.classList.toggle('expanded', open);
-    $('.menu').setAttribute('aria-expanded', String(open));
-  }
-  $('.menu').addEventListener('click', () => toggleNav(!nav.classList.contains('expanded')));
-  document.addEventListener('click', e => { if (!e.target.closest('.menu')) toggleNav(false); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('expanded')) {
-      toggleNav(false);
-      $('.menu').focus();
-    }
+  menu.addEventListener('click',e=>{
+    const open=!nav.classList.contains('expanded');
+    toggle(open);
+    if(open&&e.detail===0)$('a',nav).focus();
   });
-  document.addEventListener('focusin', e => { if (!e.target.closest('.mast')) toggleNav(false); });
-  media.addEventListener('change', () => toggleNav(false));
-  function updateTitle() {
-    const note = notes.find(el => '#' + el.dataset.note === location.hash);
-    const title = essay ? $('h1').textContent : note && $('h3',note).textContent;
-    document.title = title ? title + ' | Shirly Jia' : tr(initialTitle,'Shirly Jia | AI 技术产品经理');
+  document.addEventListener('click',e=>{if(!e.target.closest('.menu'))toggle(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('expanded')){toggle(false);menu.focus()}});
+  document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))toggle(false)});
+  matchMedia('(max-width:760px)').addEventListener('change',()=>toggle(false));
+  const qs=()=>zh?'?lang=zh':'';
+  function translate(){
+    zh=language();
+    document.documentElement.lang=tr('en','zh-CN');
+    document.title=tr(heading,document.body.dataset.cnTitle);
+    for(const [el,en] of strings)el.textContent=tr(en,el.dataset.zh);
+    for(const [el,en] of labels)el.setAttribute('aria-label',tr(en,el.dataset.zhLabel));
+    for(const [a,href] of internal)a.setAttribute('href',href.replace('.html','.html'+qs()));
+    selected('lang',zh?'zh':'en');
+    if($('.score-list'))renderCutoff();
+    const phone=$('.contact-phone');
+    if(phone)phone.href=tr(phone.dataset.enTel,phone.dataset.zhTel);
+    if($('.copy-wechat.done'))$('.copy-result').textContent=tr('Copied','已复制');
   }
-  function syncRoute() {
-    const id = location.hash.slice(1);
-    if (!essay && Object.hasOwn(pages,id)) {
-      location.replace(pages[id] + (languageFromURL() ? '?lang=zh' : ''));
-      return;
+  function replace(addr){try{history.replaceState(null,'',addr)}catch{location.replace(addr)}}
+  all('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>{
+    const u=new URL(location.href);
+    if(btn.dataset.lang==='zh')u.searchParams.set('lang','zh');else u.searchParams.delete('lang');
+    const focus=all('.entry,.step,#contact,#interests,.chapterhead').filter(el=>el.getBoundingClientRect().top<innerHeight*.55&&el.getBoundingClientRect().bottom>72).pop();
+    const top=focus?.getBoundingClientRect().top;
+    replace(u);translate();
+    if(focus)requestAnimationFrame(()=>scrollBy({top:focus.getBoundingClientRect().top-top,behavior:'instant'}));
+  }));
+  const redirects={limix:'limix',platform:'limix',threshold:'limix#threshold',research:'workbench',workbench:'workbench',memory:'workbench#memory',evaluation:'evaluation',replay:'evaluation#replay',lens:'evaluation',regression:'evaluation#regression',order:'evaluation#order',semantics:'evaluation#semantics',ensemble:'evaluation#ensemble',library:'evaluation#library',profile:'about',interests:'about#interests',contact:'about#contact'};
+  function navigate(){
+    const id=location.hash.slice(1);
+    if(section==='index'&&Object.hasOwn(redirects,id)){
+      const [page,hash]=redirects[id].split('#');
+      location.replace(page+'.html'+qs()+(hash?'#'+hash:''));return;
     }
-    if (zh !== languageFromURL()) showLanguage(languageFromURL());
-    if (notes.some(el => el.dataset.note === id)) {
-      selectNote(id);
-      (media.matches ? $('.notes') : $('#lens')).scrollIntoView({behavior:'instant'});
+    if(section==='about'){
+      all('#nav a[href^="about.html"]').forEach(a=>{
+        if((a.hash==='#contact')===(id==='contact'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+      });
     }
-    showPosition();
-    updateTitle();
+    const el=document.getElementById(id);
+    if(!el)return;
+    for(let n=el;n;n=n.parentElement)if(n.matches('details'))n.open=true;
+    if(el.closest('.entry')||el.matches('#library,#contact,#interests')){
+      requestAnimationFrame(()=>el.scrollIntoView({block:'start',behavior:'instant'}));
+    }
   }
-  window.addEventListener('hashchange',syncRoute);
-  const links = all(essay ? '.toc a' : '#nav a');
-  const sections = links.map(link => $(link.hash));
-  const progress = $('.progress');
-  function showPosition() {
-    const end = document.documentElement.scrollHeight - innerHeight;
-    const pinnedProfile = !essay && location.hash === '#profile' && $('#profile').getBoundingClientRect().top >= 0;
-    const active = scrollY > end - 4 ? sections.length - (pinnedProfile ? 2 : 1) :
-      sections.findLastIndex(item => item.getBoundingClientRect().top <= innerHeight * 0.32);
-    links.forEach((link,index)=>{
-      if (index === active) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
+  addEventListener('hashchange',navigate);
+  for(const d of all('.entry')){
+    const summary=$('summary',d);
+    summary.addEventListener('click',()=>{
+      const u=new URL(location.href);
+      if(!d.open)u.hash=d.id;
+      else if(d.contains(document.getElementById(u.hash.slice(1))))u.hash='';
+      replace(u);
     });
-    if(progress) progress.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(end,1)) + ')';
-  }
-  window.addEventListener('scroll',showPosition,{passive:true});
-  window.addEventListener('resize',showPosition);
-  showPosition();
-  if (essay) {
-    $('.copy').addEventListener('click',async () => {
-      const url = $('link[rel=canonical]').href + (zh ? '?lang=zh' : '');
-      try {
-        await navigator.clipboard.writeText(url);
-        $('.message').textContent = tr('Copied','已复制');
-        setTimeout(()=>$('.message').textContent = '',2000);
-      } catch {
-        window.prompt(tr('Copy this link','复制链接'),url);
-      }
+    const share=$('.share',d);
+    share.addEventListener('click',async()=>{
+      const address=$('[rel=canonical]').href+qs()+'#'+d.id;
+      try{await navigator.clipboard.writeText(address);share.nextElementSibling.textContent=tr('Copied','已复制');setTimeout(()=>share.nextElementSibling.textContent='',1900)}catch{prompt(tr('Copy this link','复制链接'),address)}
     });
   }
-
+  all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.hash)navigate()}));
+  function mast(){ $('.mast').classList.toggle('scrolled',scrollY>12) }
+  addEventListener('scroll',mast,{passive:true});mast();
   const wechat = $('.copy-wechat');
   if (wechat) {
     let clearCopy;
@@ -160,22 +129,6 @@
     renderCutoff();
   }));
 
-  function selectNote(slug) {
-    if (!notes.some(el => el.dataset.note === slug)) return;
-    notes.forEach(el => { el.hidden = el.dataset.note !== slug; });
-    noteLinks.forEach(link => {
-      if (link.hash === '#' + slug) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  noteLinks.forEach(link => link.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-    e.preventDefault();
-    selectNote(link.hash.slice(1));
-    history.replaceState(null,'',link.hash);
-    updateTitle();
-    if (media.matches) $('.notes').scrollIntoView({block:'start'});
-  }));
   all('[data-tabs]').forEach(group => {
     all('[data-pick]', group).forEach(button => button.addEventListener('click', () => {
       all('[data-pick]', group).forEach(b => b.setAttribute('aria-pressed',String(b === button)));
@@ -183,43 +136,6 @@
     }));
   });
 
-  const mast = $('.mast');
-  const sentinel = document.createElement('span');
-  sentinel.className='sentinel';
-  document.body.prepend(sentinel);
-  new IntersectionObserver(([entry])=>mast.classList.toggle('scrolled',!entry.isIntersecting)).observe(sentinel);
-  if (!preferStill.matches && 'IntersectionObserver' in window) {
-    const observer=new IntersectionObserver(entries=>{
-      for (const entry of entries) if (entry.isIntersecting){
-        entry.target.classList.add('in-view');
-        observer.unobserve(entry.target);
-      }
-    },{rootMargin:'0px 0px 4% 0px'});
-    for (const el of all('.artifact,.passage .pitch,.personal-copy,.still-life,.caselead,.note-menu')){
-      el.classList.add('reveal');
-      observer.observe(el);
-    }
-  }
-  const dots=$('.matrix-field');
-  if(dots) dots.addEventListener('pointerover',e=>{
-    if(e.target.tagName==='I') {
-      const prev=$('.chosen',dots);
-      if(prev)prev.classList.remove('chosen');
-      e.target.parentNode.classList.add('chosen');
-    }
-  });
-  if(!essay && 'IntersectionObserver' in window){
-    const form = $('.register .matrix-field');
-    all('i',form).forEach((spot,i)=>{
-      spot.style.setProperty('--cross', Math.round(Math.sin(i*6.97)*18)+'px');
-      spot.style.setProperty('--wait', (.25*Math.abs(Math.cos(i*2.74))).toFixed(2)+'s');
-    });
-    const formed=new IntersectionObserver(([e])=>{
-      if(e.isIntersecting){form.classList.add('settled');formed.disconnect()}
-    });
-    formed.observe(form);
-  }
 
-  showLanguage(languageFromURL());
-  syncRoute();
+  translate();navigate();
 })();

@@ -1,13 +1,13 @@
 # Shirly Jia
 
-[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Contact](https://shirlyjia.github.io/#contact) · [Portfolio PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261221)
+[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Contact](https://shirlyjia.github.io/about.html#contact) · [Portfolio PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261221b)
 
-I led the first SDK and API release for LimiX, a foundation model that makes predictions from tabular data. These cases cover the developer experience, research collaboration and my own model evaluations.
+I build predictive AI products, lead developer releases and work with researchers to decide which model problems to solve. This portfolio collects the product decisions, experiments and evidence behind that work.
 
-- [Should filling a gap change a measured value?](https://shirlyjia.github.io/limix.html) follows a missing-value decision from design review to release criteria.
-- [When is research ready for engineering?](https://shirlyjia.github.io/workbench.html) covers project handoffs and a specification for archiving comparable datasets.
-- [Did the second model help?](https://shirlyjia.github.io/evaluation.html) isolates the contribution of a ranking step in a public JevBench development replay.
-- [Weekday research brief](https://shirlyjia.github.io/#library) compares two review budgets using [Table 4 of FinJev](https://arxiv.org/html/2612.07148v1#S4.T4). The [paper library](https://shirlyjia.github.io/paper-library/) stays up to date separately.
+- [Developer platform](https://shirlyjia.github.io/limix.html) covers the first release, data quality, review thresholds and upgrades.
+- [Model optimization](https://shirlyjia.github.io/workbench.html) follows prediction problems from business settings to proposed tests and research decisions.
+- [Experiments and research](https://shirlyjia.github.io/evaluation.html) includes my own experiments, [paper analysis](https://shirlyjia.github.io/evaluation.html#finjev) and ideas for future comparisons. The [paper library](https://shirlyjia.github.io/paper-library/) is a separate site.
+- [About me](https://shirlyjia.github.io/about.html) covers my background, interests and contact details.
 
 ## Recount the results
 
@@ -20,4 +20,6 @@ The two CSV files contain anonymized outcomes with reassigned row numbers. They 
 
 ## Site
 
-GitHub Pages serves the repository root. Open `index.html` or start a local static server. The interactive examples run in the browser, without authentication or remote model calls. The opening animates a set of dotted sheets. As you scroll, the dots form a matrix of 156 compatibility checks. A separate skiing illustration appears in the personal section. Reduced motion shows the finished scene immediately. The site uses Newsreader, Noto Serif SC, Geist, IBM Plex Mono and Phosphor icons. License files are in `assets/`.
+GitHub Pages serves the repository root. Open `index.html` or start a local static server. The interactive examples run in the browser, without authentication or remote model calls. Each topic expands in place and has a permanent link. Earlier home-page bookmarks still open their corresponding sections. English is the default. The Chinese edition uses the same pages with `?lang=zh`.
+
+The opening animation shows folded sheets of data points. A separate skiing illustration appears on the About page. Reduced motion shows the finished scene immediately. The site uses Newsreader, Noto Serif SC, Geist, IBM Plex Mono and Phosphor icons. License files are in `assets/`.
