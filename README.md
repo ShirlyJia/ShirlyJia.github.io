@@ -1,8 +1,8 @@
-# Shirly Jia
+# Jia(Shirly) Zhuo
 
-[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Contact](https://shirlyjia.github.io/about.html#contact) · [Portfolio PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261221b)
+[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Contact](https://shirlyjia.github.io/about.html#contact) · [Portfolio PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261224)
 
-I build predictive AI products, lead developer releases and work with researchers to decide which model problems to solve. This portfolio collects the product decisions, experiments and evidence behind that work.
+I led the release of developer tools for LimiX at StableAI and work with researchers on the problems teams encounter when they use the model. This portfolio collects the product decisions, experiments and evidence behind that work.
 
 - [Developer platform](https://shirlyjia.github.io/limix.html) covers the first release, data quality, review thresholds and upgrades.
 - [Model optimization](https://shirlyjia.github.io/workbench.html) follows prediction problems from business settings to proposed tests and research decisions.

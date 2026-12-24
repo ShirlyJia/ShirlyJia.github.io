@@ -781,7 +781,7 @@ summary::-webkit-details-marker{display:none}
  @keyframes drip{from{opacity:.1;transform:translate(var(--cross,0),-54px) scale(.36)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@font-face{font-family:Song;src:url("assets/fonts/song.woff2?v=20261221b") format("woff2");font-weight:500 700;unicode-range:U+3000-9FFF,U+FF00-FFFF;font-display:swap}
+@font-face{font-family:Song;src:url("assets/fonts/song.woff2?v=20261224") format("woff2");font-weight:500 700;unicode-range:U+3000-9FFF,U+FF00-FFFF;font-display:swap}
 :root{--display:News,Song,"Songti SC","STSong",serif}
 @media(prefers-color-scheme:dark){
  :root{color-scheme:dark;--paper:#12232d;--ink:#f7f5ed;--body:#d4dee2;--quiet:#b9c6ca;--nav:rgba(18,35,45,.96);--surface:#203640;--edge:#516874;--line:#39505a;--hot:#ff8662;--rust:#ffa689;--wash:#4c3330;--note:#ffd3b8}
@@ -841,8 +841,8 @@ summary::-webkit-details-marker{display:none}
 /* The portfolio index */
 #top{position:absolute;top:0}
 .skip{z-index:20}
-.cat,.back{width:max-content;display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:525}
-.cat svg{width:61px;height:48px}
+.wordmark,.back{width:max-content;display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:525}
+.wordmark svg{width:61px;height:48px}
 .back .ico{width:1.25em;height:1.25em}
 .back:hover,.mail:hover{color:var(--rust)}
 .nav{white-space:nowrap}
@@ -941,7 +941,7 @@ body[data-section=about] #contact{padding-block:70px 84px}
 @media(prefers-reduced-motion:no-preference){.entry[open]>.inside{animation:settle .37s var(--ease)}.chapterhead{animation:settle .66s var(--ease)}}
 @media(max-width:970px){.nav{font-size:14px;gap:20px}.subject{font-size:14px}.chapterhead{gap:6%}.chapterhead h1{font-size:51px}.chapterart .matrix-field{gap:4px}.chapterart .matrix-field>div{gap:2px}.directory h2{font-size:26px}.directory{gap:3%}}
 @media(max-width:760px){
- .cat svg{width:52px;height:40px}
+ .wordmark svg{width:52px;height:40px}
  body[data-section=index] .opening{min-height:0;padding:95px 0 clamp(288px,80vw,444px)}
  body[data-section=index] .weave{width:min(96vw,500px);bottom:20px;right:0;mask-image:linear-gradient(transparent,black 27%,black 81%,transparent 97%)}
  body[data-section=index] .hello{max-width:31em;font-size:16px}
@@ -997,3 +997,14 @@ body[data-section=about] #contact{padding-block:70px 84px}
 :lang(zh-CN) .directory h2{font-size:clamp(21px,1.91vw,31px);line-height:1.42;letter-spacing:0}
 @media(min-width:1040px){.directory h2{min-height:2.28em}:lang(zh-CN) .directory h2{min-height:0}}
 @media(max-width:760px){.directory a>div{font-size:14px}.directory h2{font-size:28px}:lang(zh-CN) .directory h2{font-size:22px}}
+
+.wordmark{justify-self:start;transform:translateX(-4px)}
+.wordmark svg{width:58px;height:45px;overflow:visible}
+body[data-section=index] #name{font-size:clamp(64px,7.82vw,141px);line-height:1.1;white-space:nowrap;margin:.25em 0 .15em -.026em;letter-spacing:-.061em}
+body[data-section=index] #name em{font-size:.815em;font-weight:360;margin-inline:.107em .031em;letter-spacing:-.049em}
+body[data-section=index] .hello{max-width:min(30.7em,44.8vw);font-size:clamp(16px,1.32vw,21px)}
+:lang(zh-CN) .directory h2{font-size:clamp(20px,1.84vw,30px);line-height:1.36}
+@media(min-width:761px){body[data-section=index] .opening{min-height:clamp(534px,68svh,800px);padding-bottom:57px}.directory h2{min-height:2.28em}:lang(zh-CN) .directory h2{min-height:0}}
+@media(min-width:761px) and (max-width:1024px){body[data-section=index] #name{font-size:8.1vw}.directory a>div{font-size:13px;gap:8px}.directory .ico{flex-shrink:0}.directory h2{font-size:2.75vw}}
+@media(max-width:760px){.wordmark svg{width:52px;height:41px}body[data-section=index] #name{font-size:clamp(43px,14.45vw,83px);line-height:1.17;margin:.42em 0 .22em -.015em}body[data-section=index] .hello{max-width:32em;font-size:16px}.directory h2{font-size:28px}:lang(zh-CN) .directory h2{font-size:22px}}
+.interlude .personal-copy .text-link{font-size:15px;display:inline-flex;gap:8px;margin-top:16px;align-items:center;border-color:var(--rust)}
