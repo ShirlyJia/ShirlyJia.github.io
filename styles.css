@@ -744,7 +744,6 @@ summary::-webkit-details-marker{display:none}
 }
 .nocturne{--paper:#132935;--ink:#faf9f5;--body:#d7dfe2;--rust:#ffab8c;--edge:#566b76;--line:#506572;--quiet:#b4c4cc;--hot:#ff7149;position:relative;isolation:isolate;background:var(--paper);color:var(--ink);overflow:clip}
 .nocturne:before{content:"";position:absolute;inset:0;background:url('assets/dust.webp') center/cover no-repeat;opacity:.64;z-index:-1}
-#replay{min-height:min(94svh,940px);padding-block:clamp(90px,10vw,158px);gap:9%}
 #replay .lab-head strong{font-size:clamp(22px,1.85vw,34px)}
 #replay .score{gap:10px;font:460 23px/1.15 var(--display)}
 #replay .score strong{font-size:clamp(75px,8.9vw,138px);line-height:.86;margin:10px 5px 0 -.03em}
@@ -762,7 +761,6 @@ summary::-webkit-details-marker{display:none}
  #research .lab.handoff [aria-live]{min-height:158px}
 }
 @media(max-width:760px){
- #replay{padding-block:68px}
  #replay .score strong{font-size:90px}
  #replay .unitmap{gap:min(2.14vw,12px)}
  #research .artifact{top:auto}
