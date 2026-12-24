@@ -1,6 +1,6 @@
 # Jia(Shirly) Zhuo
 
-[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Contact](https://shirlyjia.github.io/about.html#contact) · [Portfolio PDF](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261224)
+[Portfolio](https://shirlyjia.github.io/) · [中文版](https://shirlyjia.github.io/?lang=zh) · [Contact](https://shirlyjia.github.io/about.html#contact) · [Portfolio PDF · Case studies](https://shirlyjia.github.io/assets/Shirly-Jia-Portfolio.pdf?v=20261224d)
 
 I led the release of developer tools for LimiX at StableAI and work with researchers on the problems teams encounter when they use the model. This portfolio collects the product decisions, experiments and evidence behind that work.
 

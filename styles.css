@@ -779,7 +779,7 @@ summary::-webkit-details-marker{display:none}
  @keyframes drip{from{opacity:.1;transform:translate(var(--cross,0),-54px) scale(.36)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@font-face{font-family:Song;src:url("assets/fonts/song.woff2?v=20261224c") format("woff2");font-weight:500 700;unicode-range:U+3000-9FFF,U+FF00-FFFF;font-display:swap}
+@font-face{font-family:Song;src:url("assets/fonts/song.woff2?v=20261224d") format("woff2");font-weight:500 700;unicode-range:U+3000-9FFF,U+FF00-FFFF;font-display:swap}
 :root{--display:News,Song,"Songti SC","STSong",serif}
 @media(prefers-color-scheme:dark){
  :root{color-scheme:dark;--paper:#12232d;--ink:#f7f5ed;--body:#d4dee2;--quiet:#b9c6ca;--nav:rgba(18,35,45,.96);--surface:#203640;--edge:#516874;--line:#39505a;--hot:#ff8662;--rust:#ffa689;--wash:#4c3330;--note:#ffd3b8}
@@ -1090,3 +1090,9 @@ body[data-section=about] #contact{border-top:1px solid var(--edge)}
 @media(min-width:761px){.chapterhead{padding-bottom:clamp(32px,3.7vw,59px)}}
 @media(max-width:760px){:lang(zh-CN) .opening .standfirst span{display:block}:lang(zh-CN) .opening .standfirst{font-size:clamp(17px,5.14vw,26px);letter-spacing:0;max-width:100%}}
 @media(min-width:1080px){.directory article:nth-child(3) h2{max-width:9.5em;text-wrap:pretty}:lang(zh-CN) .directory article:nth-child(3) h2{max-width:none}}
+
+:lang(zh-CN) .chapterhead h1, :lang(zh-CN) #about-title { white-space:pre-line; line-break:strict; text-wrap:balance; }
+:lang(zh-CN) .grouphead { text-wrap:pretty; }
+:lang(zh-CN) .blurb strong {text-wrap:pretty}
+:lang(zh-CN) .directory h2 {text-wrap:balance}
+@media(min-width:761px){:lang(zh-CN) .chapterhead p:not(.folio-no){max-width:32em}}
