@@ -779,7 +779,7 @@ summary::-webkit-details-marker{display:none}
  @keyframes drip{from{opacity:.1;transform:translate(var(--cross,0),-54px) scale(.36)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@font-face{font-family:Song;src:url("assets/fonts/song.woff2?v=20261224d") format("woff2");font-weight:500 700;unicode-range:U+3000-9FFF,U+FF00-FFFF;font-display:swap}
+@font-face{font-family:Song;src:url("assets/fonts/song.woff2?v=20261224e") format("woff2");font-weight:500 700;unicode-range:U+3000-9FFF,U+FF00-FFFF;font-display:swap}
 :root{--display:News,Song,"Songti SC","STSong",serif}
 @media(prefers-color-scheme:dark){
  :root{color-scheme:dark;--paper:#12232d;--ink:#f7f5ed;--body:#d4dee2;--quiet:#b9c6ca;--nav:rgba(18,35,45,.96);--surface:#203640;--edge:#516874;--line:#39505a;--hot:#ff8662;--rust:#ffa689;--wash:#4c3330;--note:#ffd3b8}
@@ -1096,3 +1096,63 @@ body[data-section=about] #contact{border-top:1px solid var(--edge)}
 :lang(zh-CN) .blurb strong {text-wrap:pretty}
 :lang(zh-CN) .directory h2 {text-wrap:balance}
 @media(min-width:761px){:lang(zh-CN) .chapterhead p:not(.folio-no){max-width:32em}}
+
+/* Longer paragraphs and contact information in the Chinese edition */
+html:not([lang="zh-CN"]) .cn-only,html[lang="zh-CN"] .home-en{display:none!important}
+html[lang="zh-CN"] .opening .discipline{text-transform:none;letter-spacing:.055em}
+html[lang="zh-CN"] .opening .standfirst span{display:block}
+html[lang="zh-CN"] .directory article h2{max-width:none;line-break:strict;text-wrap:balance}
+html[lang="zh-CN"] .excerpt strong{font-weight:600;color:var(--ink)}
+html[lang="zh-CN"] .directory .continue{reading-flow:flex-visual}
+html[lang="zh-CN"] .directory .continue a[href^="evaluation"]{order:-1}
+html[lang="zh-CN"] .beyond>p>.cn-only{display:block;margin-top:.78em}
+html[lang="zh-CN"] .beyond{align-items:start}
+html[lang="zh-CN"] .beyond .kicker{margin-top:2px}
+html[lang="zh-CN"] .beyond h2{max-width:11em;text-wrap:balance}
+html[lang="zh-CN"] .cn-contact .copy-wechat .ico{display:inline-block}
+html[lang="zh-CN"] .cn-contact .copy-wechat .i-check,html[lang="zh-CN"] .cn-contact .copy-wechat.done .i-copy{display:none}
+html[lang="zh-CN"] .cn-contact .copy-wechat.done .i-check{display:inline-block}
+.cn-contact{display:grid;grid-template-columns:1.58fr 1fr .78fr;column-gap:4vw;row-gap:24px;padding-block:clamp(38px,4vw,70px) clamp(50px,5vw,96px);border-top:1px solid var(--edge)}
+.cn-contact h2{font:600 clamp(25px,2.1vw,34px)/1.4 var(--display);letter-spacing:.012em}
+.cn-contact p{margin-top:12px;line-height:1.8;color:var(--body);text-wrap:pretty}
+.cn-addresses{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(15px,1.17vw,18px);gap:11px;padding-top:4px}
+.cn-addresses :is(.text-link,.copy-wechat){line-height:1.45;display:inline-flex;align-items:center;font-size:inherit;gap:6px;font-weight:475}
+.cn-addresses .social{display:flex;gap:24px;margin-top:3px}
+.cn-contact .ico{width:1em;height:1em;color:var(--rust)}
+.cn-addresses .copy-wechat{min-height:unset;letter-spacing:0}
+.cn-handle{display:flex;align-items:center;gap:10px}
+@media(min-width:1151px){
+ html[lang="zh-CN"] #work.directory{column-gap:clamp(36px,3.25vw,60px)}
+ html[lang="zh-CN"] .directory article{display:block;grid-row:auto;align-self:start}
+ html[lang="zh-CN"] #work.directory article h2{min-height:2.78em;max-width:11.7em;text-wrap:balance}
+ html[lang="zh-CN"] .directory article .excerpt{margin-top:0}
+}
+@media(min-width:761px) and (max-width:1150px){
+ html[lang="zh-CN"] #work.directory{display:block;padding-bottom:0}
+ html[lang="zh-CN"] #work.directory article{display:grid;grid-template-columns:1fr 1.95fr;grid-template-rows:max-content max-content 1fr;grid-row:auto;column-gap:5vw;align-items:start;padding-block:35px}
+ html[lang="zh-CN"] .directory article .excerpt{grid-column:2;grid-row:1 / 4;font-size:16px}
+ html[lang="zh-CN"] .directory article .continue{flex-direction:column;align-items:start;gap:10px;padding-top:3px}
+ html[lang="zh-CN"] .directory article h2{margin-bottom:19px;text-wrap:balance}
+ html[lang="zh-CN"] .beyond{grid-template-columns:1fr 1.95fr;grid-template-rows:max-content 1fr;column-gap:5vw}
+ html[lang="zh-CN"] .beyond a{grid-column:1;grid-row:2;justify-self:start;margin-top:19px}
+ html[lang="zh-CN"] .beyond>p{grid-column:2;grid-row:1 / 3}
+}
+@media(max-width:970px){
+ .cn-contact{grid-template-columns:1fr 1fr}
+ .cn-note{grid-column:1/-1}
+}
+@media(max-width:760px){
+ html[lang="zh-CN"] #work.directory article{padding-block:30px 36px}
+ html[lang="zh-CN"] :is(.directory,.beyond) h2{text-wrap:pretty}
+ html[lang="zh-CN"] #work .continue{padding-top:16px;column-gap:19px}
+ .cn-contact{font-size:16px}
+}
+@media(max-width:540px){
+ .cn-contact{grid-template-columns:1fr;row-gap:20px}
+ .cn-contact .social{margin-bottom:3px}
+ .cn-contact .cn-addresses{font-size:16px}
+ .cn-contact .cn-direct{border-top:1px solid var(--line);padding-top:18px}
+}
+
+html[lang="zh-CN"] body[data-section="workbench"] .caveat{margin-block:12px 34px}
+html[lang="zh-CN"] .blurb strong{text-wrap:balance}
