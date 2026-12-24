@@ -41,7 +41,7 @@
   all('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>{
     const u=new URL(location.href);
     if(btn.dataset.lang==='zh')u.searchParams.set('lang','zh');else u.searchParams.delete('lang');
-    const focus=all('.entry,.step,#contact,#interests,.chapterhead').filter(el=>el.getBoundingClientRect().top<innerHeight*.55&&el.getBoundingClientRect().bottom>72).pop();
+    const focus=all('.entry,.step,#contact,#interests,.chapterhead,.directory article,.beyond').filter(el=>el.getBoundingClientRect().top<innerHeight*.55&&el.getBoundingClientRect().bottom>72).pop();
     const top=focus?.getBoundingClientRect().top;
     replace(u);translate();
     if(focus)requestAnimationFrame(()=>scrollBy({top:focus.getBoundingClientRect().top-top,behavior:'instant'}));
